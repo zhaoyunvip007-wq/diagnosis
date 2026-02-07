@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提交成功 | 赵一舟·AI副业深度诊断</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .checkmark {
+            width: 50px;
+            height: 50px;
+            border: 5px solid white;
+            border-top: none;
+            border-right: none;
+            transform: rotate(-45deg);
+            margin-top: -12px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #f5576c;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #fff5f5;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 35px 0;
+            border-left: 5px solid #f5576c;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .timeline {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline li {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .timeline li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            background: #f5576c;
+            border-radius: 50%;
+        }
+
+        .timeline li::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% + 4px);
+            background: #ffccd5;
+        }
+
+        .timeline li:last-child::after {
+            display: none;
+        }
+
+        .deliverables {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .deliverables ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .deliverables li {
+            color: #555;
+            font-size: 14px;
+            padding: 8px 0 8px 25px;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .deliverables li:last-child {
+            border-bottom: none;
+        }
+
+        .deliverables li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #f5576c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 18px;
+            color: #333;
+            margin-top: 25px;
+            font-weight: 500;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #f0f0f0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <div class="checkmark"></div>
+        </div>
+
+        <h1>问卷提交成功</h1>
+        <div class="badge">深度诊断版</div>
+
+        <p class="message">
+            感谢你的信任。<br>
+            30个问题，你认真填完了，这本身就说明你是认真的。
+        </p>
+
+        <div class="info-box">
+            <h3>接下来的流程：</h3>
+            <ul class="timeline">
+                <li>
+                    <strong>Day 1-3：深度分析</strong><br>
+                    我会仔细研读你的问卷，做四象限诊断分析
+                </li>
+                <li>
+                    <strong>Day 3：出具诊断报告</strong><br>
+                    生成15页PDF诊断报告，包括：
+                    <div class="deliverables">
+                        <ul>
+                            <li>核心卡点诊断</li>
+                            <li>四象限雷达图</li>
+                            <li>优势资产盘点</li>
+                            <li>商业定位建议</li>
+                            <li>90天行动计划</li>
+                            <li>每周检查清单</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <strong>Day 4-7：深度诊断会议</strong><br>
+                    预约<span class="highlight">90分钟深度诊断会议</span>，逐条讲解报告内容
+                </li>
+                <li>
+                    <strong>后续30天：答疑支持</strong><br>
+                    执行过程中遇到问题，随时微信找我
+                </li>
+            </ul>
+        </div>
+
+        <p class="message">
+            请保持微信畅通。<br>
+            我会在<span class="highlight">3个工作日内</span>完成分析并联系你。
+        </p>
+
+        <div class="signature">
+            — 赵一舟
+        </div>
+
+        <div class="footer">
+            <p class="premium-badge">✦ PREMIUM SERVICE ✦</p>
+            <p style="margin-top: 15px;">如有疑问，请通过微信联系我</p>
+            <p style="margin-top: 15px;">© 2026 赵一舟 | Human 3.0天赋变现系统</p>
+        </div>
+    </div>
+
+    <script>
+        // 3秒后可以关闭页面
+        setTimeout(function() {
+            const footer = document.querySelector('.footer');
+            const tip = document.createElement('p');
+            tip.style.marginTop = '20px';
+            tip.style.color = '#f5576c';
+            tip.innerHTML = '✓ 你可以关闭此页面了';
+            footer.appendChild(tip);
+        }, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI副业资产诊断（深度版）| 赵一舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            height: 80px;
+            width: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .intro {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #f5576c;
+        }
+
+        .intro p {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .intro .highlight {
+            color: #f5576c;
+            font-weight: 600;
+        }
+
+        .question-group {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #f5576c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f5576c;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 22px;
+            background: #f5576c;
+            margin-right: 10px;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+        }
+
+        .question-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .question-number {
+            color: #f5576c;
+            font-weight: 700;
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .question-hint {
+            font-size: 13px;
+            color: #999;
+            margin-top: 8px;
+            margin-bottom: 10px;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .question-example {
+            background: white;
+            padding: 12px;
+            border-left: 3px solid #f5576c;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 8px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            border-color: #f5576c;
+            background: #fff5f5;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #f5576c;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            cursor: pointer;
+            font-size: 15px;
+            color: #555;
+            flex: 1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(245, 87, 108, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            margin-left: 10px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #f0f0f0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #f5576c;
+        }
+
+        .progress-indicator {
+            position: sticky;
+            top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .logo {
+                height: 60px;
+                top: 30px;
+                left: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logo1.png" alt="赵一舟" class="logo">
+            <h1>AI副业资产问卷</h1>
+            <div class="subtitle">深度诊断版（30问）</div>
+            <div class="badge">赵一舟·Human 3.0天赋诊断</div>
+        </div>
+
+        <div class="intro">
+            <p><span class="highlight">重要提示：</span></p>
+            <p>1. 请尽量详细、真实地回答每个问题</p>
+            <p>2. 这些信息将严格保密，仅用于诊断</p>
+            <p>3. 填写越详细，诊断越精准</p>
+            <p>4. 预计填写时间：<span class="highlight">30-40分钟</span></p>
+        </div>
+
+        <div class="progress-indicator">
+            <div style="font-size: 13px; color: #999; margin-bottom: 8px;">填写进度</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <form id="diagnosisForm" action="https://formsubmit.co/402784090@qq.com" method="POST">
+            <!-- FormSubmit配置 -->
+            <input type="hidden" name="_subject" value="【深度版】新的AI副业资产诊断问卷">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://zhaoyunvip007-wq.github.io/diagnosis/success-premium.html">
+
+            <!-- 第一部分：基础信息（5问）-->
+            <div class="question-group">
+                <h2 class="section-title">第一部分：基础信息（5问）</h2>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q1.</span>基本情况<span class="required">*</span>
+                    </label>
+                    <input type="text" name="name" placeholder="姓名" required>
+                    <input type="number" name="age" placeholder="年龄" required style="margin-top: 10px;">
+                    <input type="text" name="city" placeholder="所在城市" required style="margin-top: 10px;">
+                    <input type="text" name="occupation" placeholder="当前职业/行业" required style="margin-top: 10px;">
+                    <input type="number" name="work_years" placeholder="工作年限" required style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q2.</span>当前收入结构<span class="required">*</span>
+                    </label>
+                    <input type="number" name="main_income" placeholder="主业月收入（元）" required>
+                    <input type="number" name="side_income" placeholder="副业月收入（元，如无填0）" style="margin-top: 10px;">
+                    <input type="number" name="monthly_expense" placeholder="家庭月支出（元）" required style="margin-top: 10px;">
+                    <input type="text" name="available_budget" placeholder="可投入副业的预算（时间/金钱）" required style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q3.</span>你对AI副业的期待收入<span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="expected_income" value="每月3000-5000元（补贴家用）" id="inc1" required>
+                            <label for="inc1">每月3000-5000元（补贴家用）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="expected_income" value="每月5000-10000元（第二收入）" id="inc2">
+                            <label for="inc2">每月5000-10000元（第二收入）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="expected_income" value="每月1-3万元（接近主业收入）" id="inc3">
+                            <label for="inc3">每月1-3万元（接近主业收入）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="expected_income" value="每月3万以上（超过主业）" id="inc4">
+                            <label for="inc4">每月3万以上（超过主业）</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q4.</span>你能接受多久看到第一笔收入？<span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="time_to_income" value="1个月内" id="time1" required>
+                            <label for="time1">1个月内</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="time_to_income" value="3个月内" id="time2">
+                            <label for="time2">3个月内</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="time_to_income" value="6个月内" id="time3">
+                            <label for="time3">6个月内</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="time_to_income" value="1年内都可以" id="time4">
+                            <label for="time4">1年内都可以</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q5.</span>你每周能投入多少时间做AI副业？<span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="weekly_time" value="5小时以内（每天1小时以内）" id="wt1" required>
+                            <label for="wt1">5小时以内（每天1小时以内）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="weekly_time" value="5-10小时（每天1-2小时）" id="wt2">
+                            <label for="wt2">5-10小时（每天1-2小时）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="weekly_time" value="10-20小时（每天2-3小时）" id="wt3">
+                            <label for="wt3">10-20小时（每天2-3小时）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="weekly_time" value="20小时以上（接近全职）" id="wt4">
+                            <label for="wt4">20小时以上（接近全职）</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二部分：职业经验资产（8问）-->
+            <div class="question-group">
+                <h2 class="section-title">第二部分：职业经验资产（8问）</h2>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q6.</span>你的核心职业经验是什么？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">请详细描述你最擅长的工作内容，不少于100字</div>
+                    <div class="question-example">
+                        示例：我做了8年HR，主要负责招聘和培训。擅长写JD、筛选简历、面试评估。带过3期管培生项目，从选人到培养体系都是我搭的。
+                    </div>
+                    <textarea name="core_experience" placeholder="你的回答..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q7.</span>在你的工作中，哪些事情是你做得比大部分人好的？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">列举3-5项</div>
+                    <input type="text" name="strength1" placeholder="1." required>
+                    <input type="text" name="strength2" placeholder="2." style="margin-top: 10px;">
+                    <input type="text" name="strength3" placeholder="3." style="margin-top: 10px;">
+                    <input type="text" name="strength4" placeholder="4." style="margin-top: 10px;">
+                    <input type="text" name="strength5" placeholder="5." style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q8.</span>你所在的行业/公司，有哪些"外人不知道的内幕"？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">信息差就是价值，列举3条</div>
+                    <input type="text" name="insider1" placeholder="1." required>
+                    <input type="text" name="insider2" placeholder="2." style="margin-top: 10px;">
+                    <input type="text" name="insider3" placeholder="3." style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q9.</span>你的工作中，最常被同事/客户请教什么问题？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">这代表你的隐性专长</div>
+                    <input type="text" name="consulted1" placeholder="1." required>
+                    <input type="text" name="consulted2" placeholder="2." style="margin-top: 10px;">
+                    <input type="text" name="consulted3" placeholder="3." style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q10.</span>你解决过哪些"别人觉得很难，你觉得很简单"的问题？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">这是你的优势区</div>
+                    <textarea name="easy_for_you" placeholder="你的回答..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q11.</span>如果让你给新人培训，你会教什么？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">你能教的 = 你能变现的</div>
+                    <textarea name="can_teach" placeholder="你的回答..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q12.</span>你最近3年，在工作上有什么成就/突破？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">数据化描述：提升了X%，节省了X成本，带来了X收益</div>
+                    <textarea name="achievements" placeholder="你的回答..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q13.</span>你觉得你的行业/岗位，未来5年会怎么变化？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">行业洞察 = 提前布局的机会</div>
+                    <textarea name="industry_future" placeholder="你的回答..." required></textarea>
+                </div>
+            </div>
+
+            <!-- 第三部分：人脉资源资产（5问）-->
+            <div class="question-group">
+                <h2 class="section-title">第三部分：人脉资源资产（5问）</h2>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q14.</span>你认识哪些"有资源"的人？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">不需要是大佬，只要他们在某个领域有优势</div>
+                    <div class="question-example">
+                        示例：老王，做了10年电商，手里有工厂资源<br>
+                        表姐，在银行做理财经理，客户都是高净值人群
+                    </div>
+                    <input type="text" name="contact1" placeholder="1.">
+                    <input type="text" name="contact2" placeholder="2." style="margin-top: 10px;">
+                    <input type="text" name="contact3" placeholder="3." style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q15.</span>你在哪些微信群/社群比较活跃？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">你的社交圈 = 你的第一批客户</div>
+                    <input type="text" name="community1" placeholder="1.">
+                    <input type="text" name="community2" placeholder="2." style="margin-top: 10px;">
+                    <input type="text" name="community3" placeholder="3." style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q16.</span>如果你现在要找100个客户，你会去哪里找？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">测试你的获客思路</div>
+                    <textarea name="find_customers" placeholder="你的回答..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q17.</span>你有多少微信好友？其中有多少是"可能付费"的潜在客户？<span class="required">*</span>
+                    </label>
+                    <input type="number" name="wechat_friends" placeholder="微信好友总数" required>
+                    <input type="number" name="potential_customers" placeholder="潜在客户估算" style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q18.</span>你身边有没有人做副业赚到钱了？他们做的是什么？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">观察你的圈子质量</div>
+                    <textarea name="side_hustle_examples" placeholder="你的回答..." required></textarea>
+                </div>
+            </div>
+
+            <!-- 第四部分：知识认知资产（6问）-->
+            <div class="question-group">
+                <h2 class="section-title">第四部分：知识认知资产（6问）</h2>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q19.</span>你过去3年读过哪些书？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">列举5本印象最深的</div>
+                    <input type="text" name="book1" placeholder="1." required>
+                    <input type="text" name="book2" placeholder="2." style="margin-top: 10px;">
+                    <input type="text" name="book3" placeholder="3." style="margin-top: 10px;">
+                    <input type="text" name="book4" placeholder="4." style="margin-top: 10px;">
+                    <input type="text" name="book5" placeholder="5." style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q20.</span>你关注哪些公众号/博主/Up主？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">你的信息来源 = 你的认知水平</div>
+                    <input type="text" name="influencer1" placeholder="1." required>
+                    <input type="text" name="influencer2" placeholder="2." style="margin-top: 10px;">
+                    <input type="text" name="influencer3" placeholder="3." style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q21.</span>你对AI的了解程度？<span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="ai_level" value="完全不懂，没用过" id="ai1" required>
+                            <label for="ai1">完全不懂，没用过</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="ai_level" value="知道ChatGPT，但不会用" id="ai2">
+                            <label for="ai2">知道ChatGPT，但不会用</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="ai_level" value="会用ChatGPT做基础任务（写文案、翻译等）" id="ai3">
+                            <label for="ai3">会用ChatGPT做基础任务（写文案、翻译等）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="ai_level" value="会用多个AI工具，知道怎么组合使用" id="ai4">
+                            <label for="ai4">会用多个AI工具，知道怎么组合使用</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="ai_level" value="已经用AI提升了工作效率，有具体案例" id="ai5">
+                            <label for="ai5">已经用AI提升了工作效率，有具体案例</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q22.</span>你用过哪些AI工具？用它们做过什么？<span class="required">*</span>
+                    </label>
+                    <textarea name="ai_tools_usage" placeholder="工具名称 | 用途 | 效果如何（每行一个）&#10;例如：ChatGPT | 写方案 | 节省了2小时" required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q23.</span>你有什么独特的观点/方法论，是你自己总结出来的？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">原创认知 = 内容护城河</div>
+                    <textarea name="unique_insights" placeholder="你的回答..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q24.</span>你擅长什么内容形式？<span class="required">*</span>
+                    </label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="content_format" value="写文章（公众号/知乎）" id="cf1">
+                            <label for="cf1">写文章（公众号/知乎）</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="content_format" value="做图文（小红书/朋友圈）" id="cf2">
+                            <label for="cf2">做图文（小红书/朋友圈）</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="content_format" value="拍视频（抖音/视频号）" id="cf3">
+                            <label for="cf3">拍视频（抖音/视频号）</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="content_format" value="直播/语音分享" id="cf4">
+                            <label for="cf4">直播/语音分享</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="content_format" value="都不擅长，但愿意学" id="cf5">
+                            <label for="cf5">都不擅长，但愿意学</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第五部分：痛点和需求（6问）-->
+            <div class="question-group">
+                <h2 class="section-title">第五部分：痛点和需求（6问）</h2>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q25.</span>你为什么想做AI副业？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">可多选</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="motivation" value="增加收入" id="mot1">
+                            <label for="mot1">增加收入</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="motivation" value="职业转型" id="mot2">
+                            <label for="mot2">职业转型</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="motivation" value="应对裁员风险" id="mot3">
+                            <label for="mot3">应对裁员风险</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="motivation" value="实现财务自由" id="mot4">
+                            <label for="mot4">实现财务自由</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="motivation" value="找到人生方向" id="mot5">
+                            <label for="mot5">找到人生方向</label>
+                        </div>
+                    </div>
+                    <input type="text" name="motivation_other" placeholder="其他" style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q26.</span>你目前最大的困扰是什么？<span class="required">*</span>
+                    </label>
+                    <div class="question-hint">选1个</div>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="main_concern" value="不知道做什么" id="con1" required>
+                            <label for="con1">不知道做什么</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="main_concern" value="知道做什么但不知道怎么开始" id="con2">
+                            <label for="con2">知道做什么但不知道怎么开始</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="main_concern" value="已经开始但没效果" id="con3">
+                            <label for="con3">已经开始但没效果</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="main_concern" value="有效果但不知道怎么放大" id="con4">
+                            <label for="con4">有效果但不知道怎么放大</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q27.</span>你尝试过哪些AI副业方向？<span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="attempts" value="没尝试过" id="att1" required>
+                            <label for="att1">没尝试过</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="attempts" value="尝试过，但放弃了" id="att2">
+                            <label for="att2">尝试过，但放弃了</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="attempts" value="正在尝试" id="att3">
+                            <label for="att3">正在尝试</label>
+                        </div>
+                    </div>
+                    <textarea name="attempts_detail" placeholder="请简述原因或现状" style="margin-top: 10px;"></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q28.</span>你过去试错花了多少钱？<span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="money_spent" value="0元（没试过）" id="ms1" required>
+                            <label for="ms1">0元（没试过）</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="money_spent" value="1000元以内" id="ms2">
+                            <label for="ms2">1000元以内</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="money_spent" value="1000-5000元" id="ms3">
+                            <label for="ms3">1000-5000元</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="money_spent" value="5000-10000元" id="ms4">
+                            <label for="ms4">5000-10000元</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="money_spent" value="10000元以上" id="ms5">
+                            <label for="ms5">10000元以上</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q29.</span>你的目标收入是多少？<span class="required">*</span>
+                    </label>
+                    <input type="text" name="income_goal_3m" placeholder="3个月后希望月入：______元" required>
+                    <input type="text" name="income_goal_1y" placeholder="1年后希望月入：______元" required style="margin-top: 10px;">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        <span class="question-number">Q30.</span>你可以接受的试错成本是？<span class="required">*</span>
+                    </label>
+                    <input type="text" name="acceptable_time_cost" placeholder="时间成本：最多愿意试错______个月" required>
+                    <input type="text" name="acceptable_money_cost" placeholder="金钱成本：最多愿意投入______元" required style="margin-top: 10px;">
+                </div>
+            </div>
+
+            <!-- 联系方式 -->
+            <div class="question-group">
+                <h2 class="section-title">联系方式</h2>
+                <div class="question">
+                    <label class="question-label">
+                        微信号或手机号<span class="required">*</span>
+                    </label>
+                    <input type="text" name="contact" placeholder="微信号或手机号" required>
+                </div>
+                <div class="question">
+                    <label class="question-label">
+                        邮箱
+                    </label>
+                    <input type="email" name="email" placeholder="邮箱地址（选填）">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                提交问卷
+                <span class="loading-spinner" id="loadingSpinner" style="display: none;"></span>
+            </button>
+        </form>
+
+        <div class="footer">
+            <p><strong>提交后，我会在3个工作日内：</strong></p>
+            <p>1. 完成深度分析</p>
+            <p>2. 出具15页诊断报告（PDF）</p>
+            <p>3. 预约90分钟深度诊断会议</p>
+            <p style="margin-top: 30px;">© 2026 赵一舟 | Human 3.0天赋变现系统</p>
+        </div>
+    </div>
+
+    <script>
+        // 进度条
+        const form = document.getElementById('diagnosisForm');
+        const progressFill = document.getElementById('progressFill');
+        const totalQuestions = 30;
+
+        function updateProgress() {
+            const requiredInputs = form.querySelectorAll('[required]');
+            let filled = 0;
+            requiredInputs.forEach(input => {
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    const name = input.name;
+                    if (form.querySelector(`[name="${name}"]:checked`)) {
+                        filled++;
+                    }
+                } else if (input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+            const progress = (filled / requiredInputs.length) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        // 监听所有输入变化
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+
+        // 防止重复提交
+        const submitBtn = document.getElementById('submitBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        let isSubmitting = false;
+
+        // 提交时处理多选框
+        form.addEventListener('submit', function(e) {
+            // 防止重复提交
+            if (isSubmitting) {
+                e.preventDefault();
+                return false;
+            }
+
+            isSubmitting = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '正在提交... <span class="loading-spinner" style="display: inline-block;"></span>';
+            loadingSpinner.style.display = 'inline-block';
+
+            // 处理动机多选
+            const motivationCheckboxes = document.querySelectorAll('input[name="motivation"]:checked');
+            const motivationValues = Array.from(motivationCheckboxes).map(cb => cb.value);
+            if (motivationValues.length > 0) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'motivation_selected';
+                hiddenInput.value = motivationValues.join('; ');
+                this.appendChild(hiddenInput);
+            }
+
+            // 处理内容形式多选
+            const contentFormatCheckboxes = document.querySelectorAll('input[name="content_format"]:checked');
+            const contentFormatValues = Array.from(contentFormatCheckboxes).map(cb => cb.value);
+            if (contentFormatValues.length > 0) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'content_format_selected';
+                hiddenInput.value = contentFormatValues.join('; ');
+                this.appendChild(hiddenInput);
+            }
+
+            // 合并优势字段
+            const strengths = [];
+            for (let i = 1; i <= 5; i++) {
+                const val = document.querySelector(`input[name="strength${i}"]`)?.value;
+                if (val) strengths.push(val);
+            }
+            if (strengths.length > 0) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'strengths_combined';
+                hiddenInput.value = strengths.join(' | ');
+                this.appendChild(hiddenInput);
+            }
+
+            // 合并内幕字段
+            const insiders = [];
+            for (let i = 1; i <= 3; i++) {
+                const val = document.querySelector(`input[name="insider${i}"]`)?.value;
+                if (val) insiders.push(val);
+            }
+            if (insiders.length > 0) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'insiders_combined';
+                hiddenInput.value = insiders.join(' | ');
+                this.appendChild(hiddenInput);
+            }
+
+            // 合并咨询问题字段
+            const consulted = [];
+            for (let i = 1; i <= 3; i++) {
+                const val = document.querySelector(`input[name="consulted${i}"]`)?.value;
+                if (val) consulted.push(val);
+            }
+            if (consulted.length > 0) {
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'consulted_combined';
+                hiddenInput.value = consulted.join(' | ');
+                this.appendChild(hiddenInput);
+            }
+
+            // 添加提交时间
+            const timeInput = document.createElement('input');
+            timeInput.type = 'hidden';
+            timeInput.name = 'submit_time';
+            timeInput.value = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
+            this.appendChild(timeInput);
+        });
+
+        // 初始化进度
+        updateProgress();
+    </script>
+</body>
+</html>

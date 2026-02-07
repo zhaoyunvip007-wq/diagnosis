@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提交成功 | 赵一舟·AI副业诊断</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .checkmark {
+            width: 40px;
+            height: 40px;
+            border: 4px solid white;
+            border-top: none;
+            border-right: none;
+            transform: rotate(-45deg);
+            margin-top: -10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 16px;
+            color: #333;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <div class="checkmark"></div>
+        </div>
+
+        <h1>问卷提交成功</h1>
+
+        <p class="message">
+            感谢你的信任和耐心填写。
+        </p>
+
+        <div class="info-box">
+            <h3>接下来会发生什么：</h3>
+            <ul>
+                <li>我会在<span class="highlight">24小时内</span>查看你的问卷</li>
+                <li>提前做好分析和准备</li>
+                <li>通过微信联系你，预约<span class="highlight">30分钟诊断时间</span></li>
+                <li>诊断后会给你3个核心判断：
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li style="padding-left: 0;">1. 你的核心卡点</li>
+                        <li style="padding-left: 0;">2. 你的最大优势</li>
+                        <li style="padding-left: 0;">3. 你的第一步</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <p class="message">
+            请保持微信畅通，我会尽快联系你。
+        </p>
+
+        <div class="signature">
+            — 赵一舟
+        </div>
+
+        <div class="footer">
+            <p>如有疑问，请通过微信联系我</p>
+            <p style="margin-top: 15px;">© 2026 赵一舟 | AI副业天赋诊断</p>
+        </div>
+    </div>
+
+    <script>
+        // 3秒后可以关闭页面
+        setTimeout(function() {
+            const footer = document.querySelector('.footer');
+            const tip = document.createElement('p');
+            tip.style.marginTop = '15px';
+            tip.style.color = '#667eea';
+            tip.innerHTML = '✓ 你可以关闭此页面了';
+            footer.insertBefore(tip, footer.lastChild);
+        }, 3000);
+    </script>
+</body>
+</html>
